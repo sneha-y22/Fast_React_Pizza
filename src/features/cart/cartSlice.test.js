@@ -1,4 +1,3 @@
-// src/features/cart/cartSlice.test.js
 import cartReducer, {
   addItem,
   deleteItem,
