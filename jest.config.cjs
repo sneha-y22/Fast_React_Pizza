@@ -1,4 +1,3 @@
-// jest.config.cjs
 module.exports = {
   testEnvironment: 'jsdom',
   setupFiles: ['<rootDir>/src/testEnvSetup.js'],
