@@ -1,6 +1,7 @@
 function Loader() {
   return (
     <div
+      data-testid="loader-overlay"
       style={{
         position: 'absolute',
         top: 0,
@@ -16,6 +17,7 @@ function Loader() {
       }}
     >
       <div
+        data-testid="loader-spinner"
         style={{
           width: '3rem',
           height: '3rem',

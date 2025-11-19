@@ -15,7 +15,33 @@ import {
 } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+// ---------------------
+// Safe stripe key resolution (no import.meta usage)
+// ---------------------
+const getStripeKey = () => {
+  // 1) Prefer process.env (works in Jest and many environments)
+  if (
+    typeof process !== 'undefined' &&
+    process.env &&
+    process.env.VITE_STRIPE_PUBLIC_KEY
+  ) {
+    return process.env.VITE_STRIPE_PUBLIC_KEY;
+  }
+
+  // 2) Optional browser shim (if you put env on window.__env at runtime)
+  if (
+    typeof window !== 'undefined' &&
+    window.__env &&
+    window.__env.VITE_STRIPE_PUBLIC_KEY
+  ) {
+    return window.__env.VITE_STRIPE_PUBLIC_KEY;
+  }
+
+  // 3) Fallback: empty string (loadStripe will still return a Promise but won't initialize a real client)
+  return '';
+};
+
+const stripePromise = loadStripe(getStripeKey());
 
 const isValidPhone = (str) =>
   /^\+?\d{1,4}?[-.\s]?\(?\d{1,3}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}$/.test(
